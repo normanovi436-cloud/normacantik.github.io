@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Anomali Kesayangan</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+<style>
+    .fade-in { opacity: 0; animation: fadeIn 2s forwards; }
+    @keyframes fadeIn { to { opacity: 1; } }
+    .btn-hidden { opacity: 0; transition: opacity 1s ease-in-out; }
+    .btn-show { opacity: 1; }
+</style>
+</head>
+<body
+style="background-image: url('https://wallpaperdrop.com/wp-content/uploads/2025/02/kawaii_wallpaper_anime_21-1536x1155.jpeg'); background-size: cover; background-position: center; background-repeat: no-repeat; background-attachment: fixed;"
+class="flex flex-col justify-center h-screen items-center">
+
+<!-- Kartu Awal -->
+<div
+    class="bg-white border px-10 py-8 border-4 border-gray-300 shadow-lg shadow-pink-300 rounded-xl text-center animate__animated animate__backInDown m-8 w-96"
+    id="kartu">
+    <h1 class="text-3xl">Happy Birthday</h1>
+    <h1 class="text-3xl text-blue-500 font-bold animate__animated animate__pulse animate__infinite">
+    MAS WILDAN
+    </h1>
+    <button
+    class="p-3 bg-pink-500 text-white rounded mt-5 hover:bg-pink-700 transition ease-in w-full animate__animated animate__tada animate__infinite animate__slower"
+    id="startBtn">
+    Klik Di Sini Sayangg!
+    </button>
+</div>
+
+<!-- Tempat muncul paragraf dan tombol selanjutnya -->
+<div id="buttonContainer" class="mt-4 w-96 text-center"></div>
+
+<!-- Container musik YouTube invisible -->
+<div id="ytContainer" style="display:none;"></div>
+
+<script>
+const paragraphs = [
+`Selamat ulang tahun, sayangku yang paling ganteng 🎂💖\n\nWalau jarak masih memisahkan kita, doaku selalu mendekatkanmu setiap saat. Semangat terus ya belajar saxophone nyaa 🎷, jadi bikin tambah sayang teruss.... ahhh makin keren aja kamu ini 😍✨`,
+`Terima kasih ya sayang, karena selalu bisa bikin aku merasa jadi orang paling bahagia setiap hari dengan cara kamu sendiri.\n\nSuka ngajakin aku main game 🎮 sambil bercanda sama aku marah2 dikit, godain dikit, atau saat kamu sabar nemenin aku setiap waktu, kamu selalu berhasil bikin aku tersenyum. Kamu itu paling spesial 💕`,
+`Di hari spesial ini, aku berdoa semoga Allah selalu beri kamu kesehatan, kesabaran, kekuatan, dan kesempatan untuk tersenyum setiap hari.\n\nSemoga setiap langkahmu dipenuhi dengan hal-hal baik, kabar indah, dan jalan baru yang membuka peluang serta kebahagiaan 🌟`,
+`Aku selalu berharap waktu berjalan lebih cepat, supaya kita bisa segera ketemu, saling peluk, dan berbagi semua cerita yang tertunda 🤗❤️\n\nTetap semangat ya cintaku, jangan pernah merasa sendiri, karena hati aku selalu sama kamu🫂❤️`,
+`Terima kasih sudah jadi alasan aku tersenyum setiap hari, bahkan dari jauh.\n\nKamu itu bukan cuma spesial… tapi kamu adalah satu-satunya yang bisa bikin hati aku sebahagia ini 💕`,
+`💖 <strong>Happy Birthday, Sayangg</strong> 💖\n\n✨ I love you more than words can ever say ✨\n\n— Norma Novita Sari —`
+];
+
+let index = 0;
+const kartu = document.getElementById("kartu");
+const btnContainer = document.getElementById("buttonContainer");
+const ytContainer = document.getElementById("ytContainer");
+const startBtn = document.getElementById("startBtn");
+
+// Fungsi start
+startBtn.addEventListener("click", () => {
+    // Hapus tombol start
+    startBtn.remove();
+
+    // Buat iframe YouTube (autoplay + unmute)
+    const iframe = document.createElement("iframe");
+    iframe.width = "0";
+    iframe.height = "0";
+    iframe.src = "https://www.youtube.com/embed/fGBTyhTCN2o?autoplay=1&loop=1&playlist=fGBTyhTCN2o";
+    iframe.frameBorder = "0";
+    iframe.allow = "autoplay";
+    ytContainer.appendChild(iframe);
+
+    // Tampilkan pesan ulang tahun
+    kartu.innerHTML = `<div id="pesanUlangTahun" class="text-center leading-relaxed text-lg"></div>`;
+    tampilkanParagraf();
+});
+
+function tampilkanParagraf() {
+    if (index < paragraphs.length) {
+        const container = document.getElementById("pesanUlangTahun");
+        container.innerHTML = "";
+
+        const p = document.createElement("p");
+        p.className = "fade-in whitespace-pre-line";
+        p.innerHTML = paragraphs[index];
+        container.appendChild(p);
+
+        const btn = document.createElement("button");
+        btn.textContent = (index === paragraphs.length - 1) ? "Tutup >>" : "Lanjut >>";
+        btn.className = "btn-hidden p-2 bg-slate-600 text-white rounded mt-5 hover:bg-slate-900 transition ease-in w-full";
+        btn.onclick = (index === paragraphs.length - 1) ? () => location.reload() : tampilkanParagraf;
+
+        btnContainer.innerHTML = "";
+        btnContainer.appendChild(btn);
+
+        setTimeout(() => btn.classList.add("btn-show"), 10000);
+
+        index++;
+    }
+}
+</script>
+</body>
+</html>
